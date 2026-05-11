@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "swiper/css";
+@import "swiper/css/effect-coverflow";
+@import "swiper/css/pagination";
+
+:root {
+  --background: #0a1a0a;
+  --foreground: #f0f0f0;
+  
+  --forest: #0a1a0a;
+  --forest-light: #1a2e1a;
+  --forest-dark: #050d05;
+  
+  --earth: #1a0f0a;
+  --earth-light: #2a1a14;
+  --earth-dark: #0d0805;
+  
+  --gold: #d4af37;
+  --gold-light: #f1c40f;
+  --gold-dark: #b8860b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-forest: var(--forest);
+  --color-forest-light: var(--forest-light);
+  --color-forest-dark: var(--forest-dark);
+  
+  --color-earth: var(--earth);
+  --color-earth-light: var(--earth-light);
+  --color-earth-dark: var(--earth-dark);
+  
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+
+  --font-bebas: var(--font-bebas);
+  --font-manrope: var(--font-manrope);
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+  scroll-behavior: auto !important;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Lenis smooth scroll styles */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--forest-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-light);
+}
+
+/* Cinematic film grain overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.15;
+  background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+  mix-blend-mode: overlay;
+  box-shadow: inset 0 0 200px rgba(0,0,0,1);
+}
+
